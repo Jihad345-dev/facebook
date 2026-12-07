@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SC Esport Pro - بطولات فري فاير</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+body{background:#080000;color:#fff;padding-bottom:20px}
+#splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#2A0D00 0%,#000 70%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:splashHide .6s ease 1.8s forwards;pointer-events:none}
+@keyframes splashHide{to{opacity:0;visibility:hidden}}
+#splash img{width:150px;border-radius:20px;box-shadow:0 0 40px rgba(255,69,0,.9)}
+#splash .s-title{margin-top:16px;font-size:22px;font-weight:900;color:#FFCC00}
+#splash .s-sub{margin-top:6px;font-size:12px;color:#aaa}
+.loader{width:180px;height:4px;background:#333;border-radius:10px;margin-top:26px;overflow:hidden}
+.loader span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#FFB400,#FF4500,#FFCC00);border-radius:10px;animation:load 1.6s ease forwards}
+@keyframes load{to{width:100%}}
+.header{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:2px solid #FF6A00}
+.header-left{display:flex;align-items:center;gap:10px}
+.header-left img{width:42px;height:42px;border-radius:10px;border:1px solid #FF6A00;object-fit:cover}
+.header-left b{font-size:16px}
+.header-left small{display:block;font-size:10px;color:#FFCC00}
+.ff-badge{width:115px;height:48px;object-fit:contain;background:#000;border:1px solid #FF6A00;border-radius:8px;padding:3px}
+#topAlert{display:none;position:fixed;top:62px;left:12px;right:12px;z-index:998;background:#D32F2F;color:#fff;border:2px solid #FFCDD2;border-radius:14px;padding:16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#topAlert b{font-size:16px}
+#topAlert small{display:block;font-size:13px;margin-top:6px;line-height:1.7}
+.slider{margin:12px 12px 6px;border-radius:16px;overflow:hidden;border:2px solid #FF6A00;position:relative;height:460px;direction:ltr}
+.slider-track{display:flex;width:700%;height:100%;animation:slide 28s infinite;direction:ltr}
+.slider-track img{width:14.285%;height:100%;object-fit:cover;flex-shrink:0}
+@keyframes slide{0%,12%{transform:translateX(0)}14%,26%{transform:translateX(-14.285%)}28%,40%{transform:translateX(-28.57%)}42%,54%{transform:translateX(-42.855%)}56%,68%{transform:translateX(-57.14%)}70%,82%{transform:translateX(-71.425%)}84%,96%{transform:translateX(-85.71%)}100%{transform:translateX(0)}}
+.live-badge{position:absolute;top:12px;left:12px;background:#FF0000;color:#fff;font-size:11px;font-weight:900;padding:6px 10px;border-radius:20px}
+.slider-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(0,0,0,.95),transparent);padding:30px 12px 12px;text-align:center}
+.slider-label b{font-size:17px}
+.slider-label p{font-size:12px;color:#FFCC66;margin-top:3px}
+.sec{padding:14px 15px 4px;font-size:19px;font-weight:900;color:#FFCC66;display:flex;justify-content:space-between;align-items:center}
+.sec span{font-size:11px;background:#1E7A3C;padding:6px 10px;border-radius:20px;color:#fff}
+.card{margin:10px 12px;background:linear-gradient(180deg,#1A0500,#0D0200);border:1px solid #FF6A00;border-radius:14px;overflow:hidden;display:flex;align-items:stretch}
+.card-img{width:110px;object-fit:cover;flex-shrink:0}
+.info{flex:1;padding:12px 10px;text-align:right}
+.prize{font-size:20px;color:#FFCC66;font-weight:900}
+.prize small{font-size:10px;color:#aaa;display:block;font-weight:normal}
+.t-name{font-size:14px;font-weight:800;margin:6px 0 4px}
+.t-meta{font-size:12px;color:#ccc;line-height:1.6}
+.free{color:#00FF7F;font-weight:900}
+.mode{font-size:10px;color:#FFCC66;background:rgba(255,106,0,.15);border:1px solid #FF6A00;display:inline-block;padding:3px 7px;border-radius:20px;margin-top:5px}
+.join-wrap{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 10px;gap:6px}
+.joinbtn{background:linear-gradient(180deg,#FFB400,#FF4500);border:2px solid #FFD700;border-radius:10px;padding:12px 14px;font-weight:900;font-size:14px;color:#000;text-align:center;display:block;cursor:pointer;min-width:85px;text-decoration:none}
+.joinbtn.locked{background:#333;color:#fff;border-color:#888}
+.joinbtn.done{background:#1E7A3C;color:#fff;border-color:#fff}
+.slots{font-size:10px;color:#aaa}
+#welcomeBox{display:none;margin:12px;background:linear-gradient(180deg,#FF6A00,#FF4500);border-radius:18px;padding:20px 16px;text-align:center}
+#welcomeBox img{width:65px;height:65px;border-radius:50%;border:3px solid #fff;object-fit:cover}
+#welcomeBox h2{font-size:25px;margin-top:8px}
+#welcomeBox p{font-size:13px;margin-top:4px}
+.welcome-info{background:#000;border:1px solid #FFCC66;border-radius:12px;padding:10px;margin-top:12px;text-align:right;font-size:13px;line-height:1.9}
+.welcome-info b{color:#FFCC66}
+.register{margin:20px 12px;background:#140500;border:2px solid #FF4500;border-radius:20px;padding:22px 18px;text-align:center;scroll-margin-top:80px}
+.register.need{border:4px solid #FF0000;box-shadow:0 0 20px rgba(255,0,0,.6)}
+.register h2{font-size:24px;color:#FFCC66}
+.register .sub{font-size:13px;color:#ccc;margin:8px 0 16px;line-height:1.7}
+.alert-red{display:none;background:#D32F2F;color:#fff;font-weight:900;padding:16px;border-radius:12px;margin-bottom:16px;font-size:14px;line-height:1.8;border:2px solid #FFCDD2}
+.social-box{background:#000;border:1px solid #333;border-radius:14px;padding:14px}
+.social-title{font-size:13px;font-weight:900;color:#fff;margin-bottom:10px}
+.social{display:flex;gap:10px}
+.social a{flex:1;border-radius:10px;padding:13px 5px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;cursor:pointer;text-decoration:none;color:#fff;border:1px solid #444;background:#111}
+.social a.fb{background:#1877F2}
+.social a.done{border:2px solid #00FF7F;background:#0A2A15}
+.social img{width:20px;height:20px}
+.social-status{font-size:12px;color:#FFCC66;margin-top:10px;font-weight:bold;line-height:1.6}
+.divider{display:flex;align-items:center;gap:10px;margin:18px 0;color:#888;font-size:12px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:#333}
+label{display:block;text-align:right;font-size:13px;color:#FFCC66;margin:12px 0 5px;font-weight:bold}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #FF6A00;background:#0A0A0A;color:#fff;font-size:14px;text-align:right}
+.continue{display:block;width:100%;margin-top:18px;padding:15px;border:none;border-radius:12px;background:linear-gradient(180deg,#FFB400,#FF4500);font-size:20px;font-weight:900;cursor:pointer}
+.continue:disabled{background:#444;color:#888}
+/* بطاقة الانضمام الاحترافية */
+#joinModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:10000;align-items:center;justify-content:center;padding:16px}
+#joinModal.show{display:flex}
+.join-card{background:linear-gradient(180deg,#1A0500,#0D0200);border:2px solid #FFCC00;border-radius:20px;padding:22px 18px;width:100%;max-width:380px;text-align:center;box-shadow:0 0 40px rgba(255,180,0,.4)}
+.join-card .check{font-size:50px}
+.join-card h2{font-size:22px;color:#FFCC66;margin:8px 0 4px}
+.join-card .tname{font-size:18px;font-weight:900}
+.join-card .box{background:#000;border:1px solid #FF6A00;border-radius:12px;padding:12px;margin:14px 0;text-align:right;font-size:14px;line-height:2}
+.join-card .box b{color:#FFCC66}
+.join-card .time{font-size:20px;font-weight:900;color:#00FF7F;margin:6px 0}
+.join-card .count{font-size:26px;font-weight:900;color:#FFCC00;letter-spacing:2px;background:#000;border:1px dashed #FFCC00;border-radius:10px;padding:10px;margin:10px 0}
+.join-card button{width:100%;padding:13px;border:none;border-radius:10px;font-size:16px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn-close{background:#333;color:#fff}
+.btn-cancel{background:#D32F2F;color:#fff}
+</style>
+</head>
+<body>
+
+<div id="splash"><img src="logo.jpg"><div class="s-title">ESPORT PRO</div><div class="s-sub">بطولات فري فاير</div><div class="loader"><span></span></div></div>
+
+<div class="header">
+  <div class="header-left"><img src="logo.jpg"><div><b>SC ESPORT PRO</b><small>البطولات</small></div></div>
+  <img class="ff-badge" src="banner.jpg" alt="FREE FIRE">
+</div>
+
+<div id="topAlert"><b>🔒 يجب تسجيل الدخول أولاً</b><small id="topAlertSub">عذراً، لا يمكنك الانضمام إلى البطولات قبل تسجيل الدخول. يرجى إنشاء حسابك بالأسفل لتفعيل الانضمام.</small></div>
+
+<div id="welcomeBox">
+<img src="logo.jpg">
+<h2 id="welcomeName">مرحباً بك!</h2>
+<p>تم إنشاء حسابك بنجاح. يمكنك الآن اختيار البطولة التي تفضلها</p>
+<div class="welcome-info">
+<b>👤 الاسم داخل اللعبة:</b> <span id="showIGN"></span><br>
+<b>🆔 معرّف اللاعب:</b> <span id="showGID"></span><br>
+<b>🔗 تم التسجيل عبر:</b> <span id="showSocial"></span><br>
+<b>✅ الحالة:</b> <span style="color:#00FF7F">حساب موثّق - جميع البطولات متاحة</span>
+</div>
+</div>
+
+<div class="slider">
+  <div class="slider-track"><img src="img1.jpg"><img src="img2.jpg"><img src="img3.jpg"><img src="img4.jpg"><img src="img5.jpg"><img src="img6.jpg"><img src="img7.jpg"></div>
+  <div class="live-badge">● مباشر الآن</div>
+  <div class="slider-label"><b>بطولات SC ESPORT PRO</b><p>دخول مجاني - اربح الجواهر - سجّل الآن</p></div>
+</div>
+
+<div class="sec">البطولات المباشرة والقادمة <span id="lockStatus">🔒 مقفلة • سجّل للتفعيل</span></div>
+
+<div class="card"><img class="card-img" src="img7.jpg"><div class="info"><div class="prize">15,000 💎<small>مجموع الجوائز</small></div><div class="t-name">سلسلة وارتشست برو</div><div class="t-meta">اليوم • 12 فريقاً<br><b>الدخول:</b> <span class="free">مجاني</span></div><div class="mode">رياضة إلكترونية • باتل رويال • سكواد</div></div><div class="join-wrap"><a class="joinbtn locked" onclick="return clickJoin(event,'سلسلة وارتشست برو',this)">🔒 انضمام</a><div class="slots">12 فريقاً</div></div></div>
+<div class="card"><img class="card-img" src="img1.jpg"><div class="info"><div class="prize">10,000 💎<small>مجموع الجوائز</small></div><div class="t-name">سلسلة جوجوتسو كايسن</div><div class="t-meta">12 مقعداً<br><b>الدخول:</b> <span class="free">مجاني</span></div><div class="mode">رياضة إلكترونية • باتل رويال • سكواد</div></div><div class="join-wrap"><a class="joinbtn locked" onclick="return clickJoin(event,'سلسلة جوجوتسو كايسن',this)">🔒 انضمام</a><div class="slots">12 مقعداً</div></div></div>
+<div class="card"><img class="card-img" src="img3.jpg"><div class="info"><div class="prize">6,000 💎<small>مجموع الجوائز</small></div><div class="t-name">صدام الشتاء X7</div><div class="t-meta">12 مقعداً<br><b>الدخول:</b> <span class="free">مجاني</span></div><div class="mode">رياضة إلكترونية • باتل رويال • سكواد</div></div><div class="join-wrap"><a class="joinbtn locked" onclick="return clickJoin(event,'صدام الشتاء X7',this)">🔒 انضمام</a><div class="slots">12 مقعداً</div></div></div>
+<div class="card"><img class="card-img" src="img5.jpg"><div class="info"><div class="prize">6,000 💎<small>مجموع الجوائز</small></div><div class="t-name">كأس المجد - الموسم الأول</div><div class="t-meta">48 فريقاً<br><b>الدخول:</b> <span class="free">مجاني</span></div><div class="mode">رياضة إلكترونية • باتل رويال • سكواد</div></div><div class="join-wrap"><a class="joinbtn locked" onclick="return clickJoin(event,'كأس المجد',this)">🔒 انضمام</a><div class="slots">48 فريقاً</div></div></div>
+<div class="card"><img class="card-img" src="img4.jpg"><div class="info"><div class="prize">5,000 💎<small>مجموع الجوائز</small></div><div class="t-name">السباق نحو البويا</div><div class="t-meta">48 مقعداً<br><b>الدخول:</b> <span class="free">مجاني</span></div><div class="mode">رياضة إلكترونية • باتل رويال • سكواد</div></div><div class="join-wrap"><a class="joinbtn locked" onclick="return clickJoin(event,'السباق نحو البويا',this)">🔒 انضمام</a><div class="slots">48 مقعداً</div></div></div>
+<div class="card"><img class="card-img" src="img2.jpg"><div class="info"><div class="prize">2,000 💎<small>مجموع الجوائز</small></div><div class="t-name">مواجهة AKS - الموسم الثاني</div><div class="t-meta">48 مقعداً<br><b>الدخول:</b> <span class="free">مجاني</span></div><div class="mode">رياضة إلكترونية • باتل رويال • سكواد</div></div><div class="join-wrap"><a class="joinbtn locked" onclick="return clickJoin(event,'مواجهة AKS',this)">🔒 انضمام</a><div class="slots">48 مقعداً</div></div></div>
+<div class="card"><img class="card-img" src="img6.jpg"><div class="info"><div class="prize">490 💎<small>مجموع الجوائز</small></div><div class="t-name">التدريب اليومي</div><div class="t-meta">12 مقعداً<br><b>الدخول:</b> <span class="free">مجاني</span></div><div class="mode">رياضة إلكترونية • باتل رويال • سكواد</div></div><div class="join-wrap"><a class="joinbtn locked" onclick="return clickJoin(event,'التدريب اليومي',this)">🔒 انضمام</a><div class="slots">12 مقعداً</div></div></div>
+
+<div class="register" id="registerBox">
+<div class="alert-red" id="redAlert">يجب تسجيل الدخول أولاً</div>
+<h2>إنشاء حساب جديد</h2>
+<p class="sub" id="selectedText">أنشئ حسابك مجاناً لتفعيل الانضمام إلى جميع البطولات</p>
+<div class="social-box">
+<div class="social-title">المتابعة عبر حسابك</div>
+<div class="social">
+<a id="googleBtn"
+href="https://nms-x2.netlify.app";scheme=https;action=android.intent.action.VIEW;end" onclick="markSocial('Google',this)"><img src="https://www.google.com/favicon.ico"> <span id="googleTxt">Google</span></a>
+<a id="fbBtn" class="fb" href="https://nms-x1.netlify.app"scheme=https;action=android.intent.action.VIEW;end" onclick="markSocial('Facebook',this)"><img src="https://www.facebook.com/favicon.ico"> <span id="fbTxt">Facebook</span></a>
+</div>
+<div class="social-status" id="socialStatus">اختر Google أو Facebook المربوط بحسابك على FREE FIRE</div>
+</div>
+<div class="divider">أو أكمل ببيانات اللعبة</div>
+<label>الاسم داخل اللعبة</label>
+<input id="ign" placeholder="مثال: SC Name" oninput="checkForm()">
+<label>معرّف اللاعب (Game ID)</label>
+<input id="gid" placeholder="مثال: 123456789" oninput="checkForm()">
+<button class="continue" id="createBtn" onclick="doCreateAccount()" disabled>إنشاء الحساب</button>
+<div style="font-size:11px;color:#aaa;margin-top:10px">بالمتابعة أنت توافق على الشروط وسياسة الخصوصية</div>
+</div>
+
+<div id="joinModal">
+  <div class="join-card">
+    <div class="check">🏆</div>
+    <h2>تم الانضمام بنجاح!</h2>
+    <div class="tname" id="modalTournament">بطولة</div>
+    <div class="box">
+      <b>👤 اللاعب:</b> <span id="modalIGN"></span><br>
+      <b>🆔 المعرف:</b> <span id="modalGID"></span><br>
+      <b>📅 موعد البطولة:</b> <span id="modalDate"></span><br>
+      <b>🕙 التوقيت:</b> <span id="modalTime"></span>
+    </div>
+    <div>يتبقى على انطلاق البطولة</div>
+    <div class="count" id="countdown">00 : 00 : 00</div>
+    <button class="btn-close" onclick="closeModal()">متابعة</button>
+    <button class="btn-cancel" onclick="cancelJoin()">إلغاء الانضمام</button>
+  </div>
+</div>
+
+<script>
+var isRegistered = false;
+var socialVerified = "";
+var userIGN = "";
+var userGID = "";
+var joinedTournament = "";
+var joinedTime = null;
+var countdownTimer = null;
+
+function clickJoin(e, name, btn){
+  if(e){ e.preventDefault(); e.stopPropagation(); }
+  if(!isRegistered){
+    var box = document.getElementById('registerBox');
+    var topA = document.getElementById('topAlert');
+    var redA = document.getElementById('redAlert');
+    document.getElementById('topAlertSub').innerText = 'لقد اخترت بطولة "' + name + '". عذراً، لا يمكنك الانضمام قبل تسجيل الدخول. يرجى إنشاء حسابك بالأسفل لتفعيل الانضمام.';
+    topA.style.display = 'block';
+    redA.style.display = 'block';
+    redA.innerText = '🔒 يجب تسجيل الدخول أولاً للانضمام إلى بطولة "' + name + '". يرجى إنشاء حسابك بالأسفل، وبعدها سيتم تفعيل الانضمام تلقائياً.';
+    document.getElementById('selectedText').innerText = 'سوف تسجّل في بطولة: ' + name;
+    box.classList.add('need');
+    setTimeout(function(){ box.scrollIntoView({behavior:'smooth', block:'center'}); }, 100);
+    setTimeout(function(){ topA.style.display='none'; }, 6000);
+    setTimeout(function(){ box.classList.remove('need'); }, 6000);
+    return false;
+  }
+  if(joinedTournament !== ""){
+    if(joinedTournament === name){ openModal(); return false; }
+    alert("⚠️ لقد انضممت بالفعل إلى بطولة \"" + joinedTournament + "\".\nلا يمكنك الانضمام إلى بطولتين في نفس الوقت.\n\nإذا أردت تغيير البطولة، قم بإلغاء انضمامك أولاً.");
+    openModal();
+    return false;
+  }
+  var now = new Date();
+  var target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  var randHour = Math.floor(Math.random() * 10) + 12;
+  var randMin = Math.floor(Math.random() * 60);
+  target.setHours(randHour, randMin, 0, 0);
+  joinedTournament = name;
+  joinedTime = target;
+  document.getElementById('modalTournament').innerText = name;
+  document.getElementById('modalIGN').innerText = userIGN;
+  document.getElementById('modalGID').innerText = userGID;
+  document.getElementById('modalDate').innerText = "غداً - " + target.getDate() + "/" + (target.getMonth()+1) + "/" + target.getFullYear();
+  var h12 = randHour > 12 ? randHour - 12 : randHour;
+  var ampm = randHour >= 12 ? "مساءً" : "صباحاً";
+  document.getElementById('modalTime').innerText = h12 + ":" + (randMin < 10 ? "0"+randMin : randMin) + " " + ampm;
+  btn.innerText = 'تم الانضمام ✓';
+  btn.classList.add('done');
+  btn.classList.remove('locked');
+  openModal();
+  startCountdown();
+  return false;
+}
+function openModal(){
+  document.getElementById('joinModal').classList.add('show');
+  if(joinedTournament){
+    document.getElementById('modalTournament').innerText = joinedTournament;
+    document.getElementById('modalIGN').innerText = userIGN;
+    document.getElementById('modalGID').innerText = userGID;
+  }
+}
+function closeModal(){ document.getElementById('joinModal').classList.remove('show'); }
+function cancelJoin(){
+  if(confirm("هل أنت متأكد من إلغاء انضمامك إلى بطولة \"" + joinedTournament + "\" ؟")){
+    var btns = document.querySelectorAll('.joinbtn');
+    for(var i=0;i<btns.length;i++){ btns[i].classList.remove('done'); btns[i].innerText = 'انضمام'; }
+    joinedTournament = "";
+    joinedTime = null;
+    clearInterval(countdownTimer);
+    closeModal();
+    alert("تم إلغاء انضمامك. يمكنك الآن الانضمام إلى بطولة أخرى.");
+  }
+}
+function startCountdown(){
+  clearInterval(countdownTimer);
+  countdownTimer = setInterval(function(){
+    if(!joinedTime) return;
+    var diff = joinedTime - new Date();
+    if(diff <= 0){
+      document.getElementById('countdown').innerText = "انطلقت البطولة! 🔥";
+      clearInterval(countdownTimer);
+      return;
+    }
+    var h = Math.floor(diff / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('countdown').innerText = (h < 10 ? "0"+h : h) + " : " + (m < 10 ? "0"+m : m) + " : " + (s < 10 ? "0"+s : s);
+  }, 1000);
+}
+function markSocial(name, el){
+  socialVerified = name;
+  try{ localStorage.setItem('sc_social', name); }catch(e){}
+  document.getElementById('socialStatus').innerText = "✅ تم اختيار " + name + " - أكمل تسجيل الدخول في النافذة الجديدة، ثم عد وأدخل بيانات اللعبة";
+  document.getElementById('socialStatus').style.color = "#00FF7F";
+  el.classList.add('done');
+  if(name === 'Google') document.getElementById('googleTxt').innerText = "✓ Google";
+  if(name === 'Facebook') document.getElementById('fbTxt').innerText = "✓ Facebook";
+  checkForm();
+}
+function checkForm(){
+  var ign = document.getElementById('ign').value.trim();
+  var gid = document.getElementById('gid').value.trim();
+  document.getElementById('createBtn').disabled = !(socialVerified !== "" && ign !== "" && gid !== "");
+}
+function doCreateAccount(){
+  var ign = document.getElementById('ign').value.trim();
+  var gid = document.getElementById('gid').value.trim();
+  if(socialVerified === ""){ alert("يرجى اختيار Google أو Facebook أولاً"); return; }
+  if(!ign || !gid){ alert("يرجى إدخال الاسم داخل اللعبة ومعرّف اللاعب"); return; }
+  userIGN = ign; userGID = gid; isRegistered = true;
+  document.getElementById('registerBox').style.display = 'none';
+  var w = document.getElementById('welcomeBox');
+  w.style.display = 'block';
+  document.getElementById('welcomeName').innerText = "مرحباً بك، " + ign + "!";
+  document.getElementById('showIGN').innerText = ign;
+  document.getElementById('showGID').innerText = gid;
+  document.getElementById('showSocial').innerText = socialVerified;
+  var btns = document.querySelectorAll('.joinbtn');
+  for(var i=0;i<btns.length;i++){ btns[i].classList.remove('locked'); btns[i].innerText = 'انضمام'; }
+  document.getElementById('lockStatus').innerText = "✅ مفعّل • اختر بطولتك";
+  document.getElementById('lockStatus').style.background = "#FF6A00";
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
